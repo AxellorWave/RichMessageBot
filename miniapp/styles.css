@@ -63,6 +63,53 @@ body {
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 
+.format-bar {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 12px;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--border);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.format-bar::-webkit-scrollbar {
+    display: none;
+}
+
+.format-bar.hidden {
+    display: none;
+}
+
+.fmt-btn {
+    flex: 0 0 auto;
+    min-width: 36px;
+    height: 32px;
+    padding: 0 10px;
+    border: none;
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s;
+    white-space: nowrap;
+}
+
+.fmt-btn:active {
+    background: var(--surface-2);
+}
+
+.fmt-sep {
+    flex: 0 0 auto;
+    width: 1px;
+    height: 20px;
+    background: var(--border);
+    margin: 0 4px;
+}
+
 .content {
     flex: 1;
     overflow: hidden;
