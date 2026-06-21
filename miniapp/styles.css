@@ -1,0 +1,216 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #1a1a1e;
+    --surface: #26262b;
+    --surface-2: #2f2f36;
+    --border: #36363d;
+    --text: #f4f4f5;
+    --text-muted: #8a8a93;
+    --accent: #3b9eff;
+    --accent-hover: #2d8de8;
+    --radius: 12px;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.toggle-group {
+    display: flex;
+    background: var(--surface);
+    border-radius: 10px;
+    padding: 3px;
+    gap: 2px;
+    width: 100%;
+    max-width: 320px;
+}
+
+.toggle-btn {
+    flex: 1;
+    padding: 8px 14px;
+    border: none;
+    background: transparent;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.toggle-btn.active {
+    background: var(--surface-2);
+    color: var(--text);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.content {
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+}
+
+textarea {
+    width: 100%;
+    height: 100%;
+    padding: 18px;
+    border: none;
+    outline: none;
+    resize: none;
+    font-family: 'SF Mono', 'Fira Code', 'Menlo', monospace;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text);
+    background: var(--bg);
+    -webkit-tap-highlight-color: transparent;
+}
+
+textarea::placeholder {
+    color: var(--text-muted);
+}
+
+.preview {
+    display: none;
+    position: absolute;
+    inset: 0;
+    padding: 18px;
+    overflow-y: auto;
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+.preview.visible {
+    display: block;
+}
+
+.preview-empty {
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+.preview h1, .preview h2, .preview h3,
+.preview h4, .preview h5, .preview h6 {
+    margin: 0.9em 0 0.45em;
+    line-height: 1.3;
+    font-weight: 600;
+}
+.preview h1:first-child,
+.preview h2:first-child,
+.preview h3:first-child { margin-top: 0; }
+
+.preview h1 { font-size: 1.7em; }
+.preview h2 { font-size: 1.4em; }
+.preview h3 { font-size: 1.15em; }
+
+.preview p { margin: 0.7em 0; }
+
+.preview strong { font-weight: 700; }
+.preview em { font-style: italic; }
+
+.preview code {
+    background: var(--surface);
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 0.85em;
+}
+
+.preview pre {
+    background: var(--surface);
+    padding: 14px;
+    border-radius: 10px;
+    overflow-x: auto;
+    margin: 0.9em 0;
+}
+
+.preview pre code {
+    background: none;
+    padding: 0;
+}
+
+.preview ul, .preview ol {
+    margin: 0.7em 0;
+    padding-left: 1.6em;
+}
+
+.preview li { margin: 0.35em 0; }
+
+.preview blockquote {
+    border-left: 3px solid var(--accent);
+    margin: 0.9em 0;
+    padding: 4px 14px;
+    color: var(--text-muted);
+}
+
+.preview a { color: var(--accent); }
+
+.preview hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 1.2em 0;
+}
+
+.preview img {
+    max-width: 100%;
+    border-radius: 8px;
+}
+
+.preview table {
+    border-collapse: collapse;
+    margin: 0.9em 0;
+    width: 100%;
+}
+
+.preview th, .preview td {
+    border: 1px solid var(--border);
+    padding: 6px 10px;
+    text-align: left;
+}
+
+.preview th { background: var(--surface); }
+
+.bottom {
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--border);
+}
+
+.send-btn {
+    width: 100%;
+    padding: 14px;
+    background: var(--accent);
+    color: #ffffff;
+    border: none;
+    border-radius: var(--radius);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, opacity 0.15s;
+}
+
+.send-btn:active {
+    background: var(--accent-hover);
+}
+
+.send-btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
