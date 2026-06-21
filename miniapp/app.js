@@ -58,10 +58,16 @@ function applyFormat(fmt) {
         wrapSelection(wraps[fmt], wraps[fmt]);
     } else if (linePrefixes[fmt]) {
         prefixLine(linePrefixes[fmt]);
+    } else if (fmt === 'spoiler') {
+        wrapSelection('||', '||');
     } else if (fmt === 'link') {
         wrapSelection('[', '](url)');
+    } else if (fmt === 'formula') {
+        wrapSelection('$$', '$$', 'E = mc^2');
     } else if (fmt === 'codeblock') {
         insertBlock('```\n', '\n```');
+    } else if (fmt === 'details') {
+        insertBlock('<details>\n<summary>Click to expand</summary>\n\n', '\n</details>\n');
     } else if (fmt === 'hr') {
         insertBlock('\n---\n', '');
     } else if (fmt === 'table') {
@@ -69,11 +75,11 @@ function applyFormat(fmt) {
     }
 }
 
-function wrapSelection(before, after) {
+function wrapSelection(before, after, placeholder = 'text') {
     const start = editor.selectionStart;
     const end = editor.selectionEnd;
     const value = editor.value;
-    const selected = value.slice(start, end) || 'text';
+    const selected = value.slice(start, end) || placeholder;
     const replacement = before + selected + after;
 
     editor.setRangeText(replacement, start, end, 'end');
@@ -113,8 +119,22 @@ function renderPreview() {
         return;
     }
     const html = marked.parse(content);
-    preview.innerHTML = DOMPurify.sanitize(html);
+    const withSpoilers = html.replace(/\|\|([\s\S]+?)\|\|/g, '<span class="spoiler">$1</span>');
+    preview.innerHTML = DOMPurify.sanitize(withSpoilers, { ADD_TAGS: ['details', 'summary'] });
+
+    renderMathInElement(preview, {
+        delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false },
+        ],
+        throwOnError: false,
+    });
 }
+
+preview.addEventListener('click', e => {
+    const spoiler = e.target.closest('.spoiler');
+    if (spoiler) spoiler.classList.toggle('revealed');
+});
 
 sendBtn.addEventListener('click', () => {
     const content = editor.value.trim();

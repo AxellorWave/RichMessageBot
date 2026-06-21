@@ -210,6 +210,39 @@ textarea::placeholder {
 
 .preview a { color: var(--accent); }
 
+.preview details {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 14px;
+    margin: 0.8em 0;
+    background: var(--surface);
+}
+
+.preview summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.preview details[open] summary {
+    margin-bottom: 0.6em;
+}
+
+.preview .spoiler {
+    background: var(--text-muted);
+    color: transparent;
+    border-radius: 4px;
+    padding: 0 4px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s, color 0.2s;
+}
+
+.preview .spoiler.revealed {
+    background: var(--surface);
+    color: inherit;
+    user-select: auto;
+}
+
 .preview hr {
     border: none;
     border-top: 1px solid var(--border);
